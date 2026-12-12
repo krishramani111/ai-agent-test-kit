@@ -24,6 +24,14 @@ Optional: `CLAUDE_MODEL=... CODEX_MODEL=... ./scripts/run.sh codex`.
 
 Score any project folder yourself: `./scripts/score.sh path/to/repo`.
 
+## Compare models (cost vs result)
+
+```bash
+MODELS="claude-haiku-5-5 claude-sonnet-5-5 claude-opus-5-5" ./scripts/compare-models.sh
+```
+
+Runs the same task on each model with a clean config and prints time, Claude Code's cost estimate, and hidden-test passes. Results from our run: [`results/model-cost.json`](results/model-cost.json). Every model passed 12/12; the cost gap between cheapest and priciest was about 64x.
+
 ## How it works
 
 1. `tasks/<task>/base/` is a tiny project with one passing smoke test.
