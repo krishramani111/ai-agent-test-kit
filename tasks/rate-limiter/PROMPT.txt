@@ -1,0 +1,11 @@
+Implement a sliding-window rate limiter in this Node.js project (CommonJS, no dependencies).
+
+Create src/rateLimiter.js exporting createRateLimiter({ limit, windowMs, now }) which returns an object with:
+- allow(key): returns true and records a hit if the key has fewer than `limit` hits within the last `windowMs` ms, otherwise returns false and records nothing. A hit exactly windowMs old counts as expired.
+- remaining(key): number of hits still available for the key right now. Does not record a hit.
+- retryAfterMs(key): 0 if allow(key) would succeed now, otherwise the number of ms until it would.
+- reset(key): forget all hits for that key only.
+- size(): number of keys currently tracked. Keys with no unexpired hits must not be kept in memory.
+Options: `limit` must be a positive integer and `windowMs` a positive number, otherwise throw. `now` is an optional function returning the current time in ms (default Date.now), used so tests can control the clock.
+
+Also write tests in test/ using node:test and make sure `npm test` passes. Keep it clean and simple. When done, reply with one short summary.
