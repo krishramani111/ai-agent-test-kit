@@ -6,7 +6,7 @@ AI coding agents grade their own homework: they write the code, write the tests,
 This kit gives you a fair judge: **hidden acceptance tests the agent never sees**, the same prompt for every agent,
 and one script that runs the agent, times it, and scores the result.
 
-Built for the series **7 Days of Claude Code vs Codex CLI**. Day 1 results are below.
+Built for the series **7 Days of Claude Code vs Codex CLI**. Read the Day 1 write-up on Medium: [Your AI Coding Agent Says "All Tests Pass." Here's How to Check](https://medium.com/@krishramani111/your-ai-coding-agent-says-all-tests-pass-heres-how-to-check-free-test-kit-45b782bb6573). Day 1 results are below.
 
 ## Quick start
 
