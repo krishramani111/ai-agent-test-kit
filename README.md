@@ -32,6 +32,10 @@ MODELS="claude-haiku-5-5 claude-sonnet-5-5 claude-opus-5-5" ./scripts/compare-mo
 
 Runs the same task on each model with a clean config and prints time, Claude Code's cost estimate, and hidden-test passes. Results from our run: [`results/model-cost.json`](results/model-cost.json). Every model passed 12/12; the cost gap between cheapest and priciest was about 64x.
 
+## Claude Code MCP errors, reproduced
+
+[`mcp-errors/`](mcp-errors/) reproduces seven common "MCP server not connecting" messages in an isolated config and lists the fix for each: `./mcp-errors/reproduce.sh`.
+
 ## How it works
 
 1. `tasks/<task>/base/` is a tiny project with one passing smoke test.

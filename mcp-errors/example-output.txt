@@ -1,0 +1,42 @@
+
+=== baseline (works)
+demo: node server.js - ✔ Connected
+
+=== 1. command not found
+demo: nodee server.js - ✘ Failed to connect — ENOENT: Executable not found in $PATH: "nodee"
+
+=== 2. server starts then exits
+demo: node ./servr.js - ✘ Failed to connect — CONNECTION_CLOSED: Connection closed
+
+=== 3. HTTP server needs auth
+demo: http://127.0.0.1:8931/mcp (HTTP) - ✘ Failed to connect — Dynamic Client Registration rejected (HTTP 401):
+
+=== 4. slow startup, default timeout
+demo: node server.js - ✔ Connected
+
+=== 4b. slow startup, MCP_TIMEOUT=3000 (too short)
+demo: node server.js - ✘ Failed to connect — Request timed out
+
+=== 4c. slow startup, MCP_TIMEOUT=30000 (fixed)
+demo: node server.js - ✔ Connected
+
+=== 5. project .mcp.json not approved yet
+demo: node server.js - ⏸ Pending approval (run `claude` to approve)
+
+=== 6. invalid JSON in .mcp.json
+No MCP servers configured. Use `claude mcp add` to add a server.
+MCP config diagnostics ✘
+For help configuring MCP servers, see: https://code.claude.com/docs/en/mcp
+[Has errors] Project config (shared via .mcp.json)
+Location: /tmp/example/badjson/.mcp.json
+ └ [Error] MCP config is not a valid JSON (line 1, column 62)
+
+=== 7. missing environment variable
+demo: node server.js - ⏸ Pending approval (run `claude` to approve)
+MCP config diagnostics ⚠
+For help configuring MCP servers, see: https://code.claude.com/docs/en/mcp
+[Has warnings] Project config (shared via .mcp.json)
+Location: /tmp/example/envvar/.mcp.json
+ └ [Warning] [demo] mcpServers.demo: Missing environment variables: DEMO_API_KEY
+
+
