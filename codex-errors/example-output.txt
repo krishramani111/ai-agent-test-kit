@@ -1,0 +1,48 @@
+codex version: codex-cli 0.172.0
+
+=== 1. piping into bare codex
+Error: stdin is not a terminal
+
+=== 2. codex exec outside a git repo
+Reading additional input from stdin...
+Not inside a trusted directory and --skip-git-repo-check was not specified.
+
+=== login status with no login
+Not logged in
+
+=== 3. not logged in (final error line)
+ERROR: unexpected status 401 Unauthorized: Missing bearer or basic authentication in header, url: https://api.openai.com/v1/responsesBOM
+
+=== 4. wrong API key (key is a fake string; final error line)
+ERROR: unexpected status 401 Unauthorized: Incorrect API key provided: sk-bad-t***-key. You can find your API key at https://platform.openai.com/account/api-keys., url: https://api.openai.com/v1/responsesBOM, auth error: 401, auth error code: invalid_api_key
+
+=== 5. invalid TOML
+Error loading config.toml:
+<tmp>/home/config.toml:1:21: invalid basic string, expected `"`
+  |
+1 | model = "gpt-6.2-sol
+  |                     ^
+
+=== 6. wrong enum value (underscore instead of hyphen)
+Error loading config.toml: unknown variant `workspace_write`, expected one of `read-only`, `workspace-write`, `danger-full-access`
+in `sandbox_mode`
+
+=== 7a. typo in a key, default (silently ignored: Codex starts normally)
+Reading additional input from stdin...
+OpenAI Codex v0.172.0
+--------
+
+=== 7b. same typo with --strict-config
+Error loading config.toml:
+<tmp>/home/config.toml:1:1: unknown configuration field `sandbxo_mode`
+  |
+1 | sandbxo_mode = "workspace-write"
+  | ^^^^^^^^^^^^
+
+=== 8. bad flag value
+error: invalid value 'write' for '--sandbox <SANDBOX_MODE>'
+  [possible values: read-only, workspace-write, danger-full-access]
+For more information, try '--help'.
+
+=== known-good config loads with --strict-config (then stops at 401: no login)
+ERROR: unexpected status 401 Unauthorized: Missing bearer or basic authentication in header, url: https://api.openai.com/v1/responsesBOM
